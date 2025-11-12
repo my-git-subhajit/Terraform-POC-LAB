@@ -1,0 +1,25 @@
+---
+- hosts: webservers
+  become: yes
+  tasks:
+    - name: Run the equivalent of "apt-get update" as a separate step
+      apt:
+        update_cache: yes
+
+    - name: Install Tomcat and JDK packages
+      apt:
+        name: "{{ item }}"
+        state: latest
+        update_cache: yes
+      loop:
+        - default-jdk
+        - tomcat9
+        - tomcat9-admin
+
+    - name: Restart Services
+      service:
+        name: "{{ item }}"
+        state: restarted
+      loop:
+        - tomcat9
+        - sshd

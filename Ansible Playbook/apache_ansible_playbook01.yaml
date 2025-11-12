@@ -1,0 +1,50 @@
+---
+- hosts: webservers
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Apache2
+      apt:
+        name: apache2
+        state: latest
+
+    - name: Install JDK
+      apt:
+        name: default-jdk
+        state: latest
+
+    - name: Install Tomcat10
+      apt:
+        name: tomcat10
+        state: latest
+
+    - name: Enable mod_rewrite
+      apache2_module:
+        name: rewrite
+        state: present
+
+    - name: Restart Apache service
+      service:
+        name: apache2
+        state: restarted
+        enabled: yes
+
+    - name: Ensure /var/www/html exists
+      file:
+        path: /var/www/html
+        state: directory
+
+    - name: Deploy code from Git
+      git:
+        repo: "https://github.com/schoolofdevops/html-sample-app.git"
+        dest: /var/www/html
+        version: master
+
+        
+	
+	
+	   
+	   

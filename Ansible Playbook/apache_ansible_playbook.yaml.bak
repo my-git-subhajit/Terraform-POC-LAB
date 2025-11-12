@@ -1,0 +1,30 @@
+---
+
+- hosts: webservers
+  tasks:
+	- name: Run the equivalent of "apt-get update" as a separate step
+      apt:
+	   update_cache: yes
+	- name: Install the package "Apache2"
+	  apt:
+		name: apache2
+		state: latest
+	- name: Restart Apache Service
+#	  shell: systemctl start apache2 && systemctl enable apache2
+      service: name=apache2 state=restarted
+      
+    - name: Create a directory if it does not exist
+      file:
+        path: /var/www/html
+        state: absent
+        
+    - name: Code Deployment
+      git:
+        repo: 'https://github.com/schoolofdevops/html-sample-app.git'
+        dest: /var/www/html
+        version: master
+        
+	
+	
+	   
+	   

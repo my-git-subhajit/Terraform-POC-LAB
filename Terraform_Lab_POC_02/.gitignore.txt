@@ -1,0 +1,15 @@
+@"
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+override.tfvars
+*_override.tf
+*.backup
+
+# Logs and secrets
+*.pem
+*.key
+.env
+.aws/
+"@ | Set-Content -Path .gitignore -Encoding UTF8

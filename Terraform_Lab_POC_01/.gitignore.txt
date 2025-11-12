@@ -1,0 +1,15 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+.override.tfvars
+override.tfvars
+*_override.tf
+.terraform.tfstate.backup
+
+# AWS / secrets
+*.pem
+*.key
+.env
+.aws/
